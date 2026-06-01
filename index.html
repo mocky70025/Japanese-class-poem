@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>詩のロード画面 — 待ち時間に、詩を。</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__title">
+      <h1>詩のロード画面</h1>
+      <p>待ち時間に、詩を。</p>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab is-active" data-pattern="game" role="tab">A. ゲーム</button>
+      <button class="tab" data-pattern="stream" role="tab">B. 動画</button>
+      <button class="tab" data-pattern="app" role="tab">C. アプリ</button>
+    </nav>
+    <button id="shuffleBtn" class="shuffle" title="別の詩を表示">
+      <span aria-hidden="true">⟳</span> 別の詩
+    </button>
+  </header>
+
+  <main class="stage">
+    <div class="phone" id="phone">
+      <div class="phone__notch"></div>
+
+      <!-- ===== Pattern A: Game Loading ===== -->
+      <section class="screen screen--game is-active" data-screen="game">
+        <div class="game__bg"></div>
+        <div class="game__vignette"></div>
+        <div class="game__top">
+          <span class="game__chapter">CHAPTER 03</span>
+          <span class="game__stage">— 月夜の竹林 —</span>
+        </div>
+        <div class="game__hero">
+          <div class="game__moon" aria-hidden="true"></div>
+          <div class="game__mountains"></div>
+        </div>
+        <div class="game__tipcard">
+          <div class="game__tiplabel">TIP</div>
+          <div class="game__tiptext" data-poem-body></div>
+          <div class="game__tipauthor"><span data-poem-author></span>「<span data-poem-title></span>」</div>
+        </div>
+        <div class="game__bottom">
+          <div class="game__loadrow">
+            <span>NOW LOADING</span>
+            <span class="game__percent" data-percent>0%</span>
+          </div>
+          <div class="game__bar"><div class="game__barfill" data-barfill></div></div>
+        </div>
+      </section>
+
+      <!-- ===== Pattern B: Streaming Buffer ===== -->
+      <section class="screen screen--stream" data-screen="stream">
+        <div class="stream__poem">
+          <div class="stream__vertical">
+            <div class="stream__body" data-poem-body></div>
+            <div class="stream__meta">
+              <span data-poem-author></span>　<span data-poem-title></span>
+            </div>
+          </div>
+        </div>
+        <div class="stream__bottom">
+          <div class="stream__spinner" aria-hidden="true"></div>
+          <div class="stream__caption">
+            読み込み中… <span data-percent>0</span>%
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Pattern C: App Splash ===== -->
+      <section class="screen screen--app" data-screen="app">
+        <div class="app__center">
+          <div class="app__logo" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="80" height="80">
+              <defs>
+                <linearGradient id="appG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#d8b48a"/>
+                  <stop offset="1" stop-color="#a37449"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="6" width="68" height="68" rx="18" fill="url(#appG)"/>
+              <text x="40" y="52" text-anchor="middle"
+                font-family="serif" font-size="34" fill="#fff8ec">詩</text>
+            </svg>
+          </div>
+          <div class="app__name">うたよみ</div>
+          <div class="app__dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="app__poem">
+          <div class="app__quote">
+            <div class="app__body" data-poem-body></div>
+            <div class="app__meta">
+              — <span data-poem-author></span>「<span data-poem-title></span>」
+            </div>
+          </div>
+        </div>
+        <div class="app__footer">うたよみ v1.0</div>
+      </section>
+    </div>
+
+    <p class="caption">
+      ※詩はすべて著作権の切れた作品からランダムに表示されます（8編収録）
+    </p>
+  </main>
+
+  <script src="poems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

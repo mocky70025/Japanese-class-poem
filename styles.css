@@ -1,0 +1,447 @@
+/* ============================================================
+   詩のロード画面 — styles.css
+   ============================================================ */
+
+:root {
+  --bg: #1a1a1f;
+  --bg-2: #24242b;
+  --fg: #e8e6df;
+  --muted: #9c9a91;
+  --accent: #d8b48a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: linear-gradient(180deg, #15151a 0%, #1f1f26 100%);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Yu Gothic", "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Top bar ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  background: rgba(0,0,0,0.4);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky; top: 0; z-index: 10;
+  flex-wrap: wrap;
+}
+.topbar__title h1 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.topbar__title p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.tab {
+  font-family: inherit;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.tab:hover { color: var(--fg); border-color: rgba(255,255,255,0.25); }
+.tab.is-active {
+  background: var(--fg);
+  color: #1a1a1f;
+  border-color: var(--fg);
+  font-weight: 600;
+}
+
+.shuffle {
+  font-family: inherit;
+  background: var(--accent);
+  color: #1a1a1f;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .15s;
+}
+.shuffle:hover { transform: scale(1.05); }
+.shuffle span { display: inline-block; margin-right: 4px; }
+
+/* ===== Stage / Phone frame ===== */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 16px 60px;
+}
+.phone {
+  width: 375px;
+  height: 760px;
+  border-radius: 44px;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 10px #2a2a30,
+    0 0 0 12px #0a0a0c,
+    0 30px 60px -10px rgba(0,0,0,0.7),
+    0 0 80px rgba(216,180,138,0.05);
+}
+.phone__notch {
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 130px; height: 28px;
+  background: #000;
+  border-radius: 0 0 16px 16px;
+  z-index: 100;
+}
+
+.caption {
+  margin-top: 24px;
+  font-size: 11px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ===== Common screen ===== */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  opacity: 0;
+  transition: opacity .4s;
+}
+.screen.is-active {
+  display: flex;
+  opacity: 1;
+}
+
+/* ============================================================
+   Pattern A: GAME LOADING
+   ============================================================ */
+.screen--game {
+  background:
+    radial-gradient(ellipse at 20% 80%, #2a3540 0%, #0d1218 60%);
+  color: #e6e0d0;
+  padding: 50px 24px 28px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+.game__bg {
+  position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg, transparent 0 38px,
+      rgba(168, 200, 160, 0.04) 38px 40px
+    ),
+    repeating-linear-gradient(
+      85deg, transparent 0 60px,
+      rgba(168, 200, 160, 0.025) 60px 62px
+    );
+  pointer-events: none;
+}
+.game__vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+  pointer-events: none;
+}
+.game__top {
+  position: relative; z-index: 2;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.game__chapter {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.game__stage {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: #f0e8d4;
+}
+.game__hero {
+  position: relative;
+  height: 130px;
+  margin: 12px 0;
+}
+.game__moon {
+  position: absolute;
+  top: 22px;
+  right: 60px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f5e9c7;
+  box-shadow:
+    0 0 24px rgba(245, 233, 199, 0.35),
+    0 0 60px rgba(245, 233, 199, 0.12);
+  z-index: 1;
+}
+.game__mountains {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background:
+    linear-gradient(180deg, transparent, #0a0e14 90%),
+    repeating-linear-gradient(
+      90deg,
+      #1a2530 0 8px,
+      #131c25 8px 14px
+    );
+  clip-path: polygon(
+    0 100%, 0 60%, 8% 40%, 15% 55%, 22% 30%, 30% 50%,
+    40% 25%, 50% 45%, 58% 35%, 68% 55%, 78% 30%,
+    88% 50%, 100% 35%, 100% 100%
+  );
+  opacity: 0.7;
+}
+.game__tipcard {
+  position: relative; z-index: 2;
+  margin: 16px 0;
+  padding: 20px 18px 18px;
+  background: rgba(15, 20, 28, 0.65);
+  border: 1px solid rgba(216, 180, 138, 0.25);
+  border-radius: 6px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  backdrop-filter: blur(4px);
+}
+.game__tiplabel {
+  align-self: flex-start;
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 2px 8px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+  font-family: sans-serif;
+}
+.game__tiptext {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #e8e2d0;
+  white-space: pre-line;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+}
+.game__tipauthor {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--accent);
+  text-align: right;
+  letter-spacing: 0.1em;
+}
+.game__bottom { position: relative; z-index: 2; }
+.game__loadrow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-family: sans-serif;
+}
+.game__bar {
+  height: 4px;
+  background: rgba(216,180,138,0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.game__barfill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), #f0d9a8);
+  box-shadow: 0 0 10px rgba(216,180,138,0.6);
+  transition: width .3s linear;
+}
+
+/* ============================================================
+   Pattern B: STREAMING BUFFER (cinematic vertical poem)
+   ============================================================ */
+.screen--stream {
+  background: #000;
+  color: #fff;
+  padding: 60px 32px 40px;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+.stream__poem {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.stream__vertical {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 16px;
+  line-height: 2.2;
+  letter-spacing: 0.18em;
+  color: #e8e6e0;
+  max-height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+.stream__body {
+  white-space: pre-line;
+  font-weight: 300;
+}
+.stream__meta {
+  font-size: 11px;
+  color: #8a8780;
+  letter-spacing: 0.2em;
+  align-self: flex-end;
+}
+.stream__bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.stream__spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(255,255,255,0.15);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.stream__caption {
+  font-family: sans-serif;
+  font-size: 11px;
+  color: #6a6760;
+  letter-spacing: 0.2em;
+}
+
+/* ============================================================
+   Pattern C: APP SPLASH (soft / Japanese)
+   ============================================================ */
+.screen--app {
+  background:
+    radial-gradient(ellipse at 50% 30%, #fbf5ea 0%, #f3e8d1 100%);
+  color: #4a3a2a;
+  padding: 80px 32px 40px;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+.app__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin-top: 40px;
+}
+.app__logo {
+  filter: drop-shadow(0 8px 16px rgba(163, 116, 73, 0.25));
+}
+.app__name {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: #6b4e2e;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+.app__dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.app__dots span {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #b8966c;
+  opacity: 0.4;
+  animation: appdot 1.4s ease-in-out infinite;
+}
+.app__dots span:nth-child(2) { animation-delay: .2s; }
+.app__dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes appdot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.2); }
+}
+.app__poem {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 8px;
+  text-align: center;
+}
+.app__quote {
+  position: relative;
+  padding: 16px 8px;
+  border-top: 1px solid rgba(107, 78, 46, 0.2);
+  border-bottom: 1px solid rgba(107, 78, 46, 0.2);
+}
+.app__body {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 13px;
+  line-height: 2;
+  color: #5a4429;
+  white-space: pre-line;
+  letter-spacing: 0.1em;
+  /* Limit display lines for poem with many lines */
+  max-height: 180px;
+  overflow: hidden;
+}
+.app__meta {
+  margin-top: 12px;
+  font-size: 10px;
+  color: #8a6a44;
+  letter-spacing: 0.15em;
+}
+.app__footer {
+  font-size: 10px;
+  color: #a98a64;
+  letter-spacing: 0.3em;
+}
+
+/* ===== Fade-in animation for poem swap ===== */
+.poem-fade-in {
+  animation: poemFade 0.6s ease-out;
+}
+@keyframes poemFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Small screens — let phone scale down ===== */
+@media (max-width: 420px) {
+  .topbar { gap: 12px; padding: 12px 14px; }
+  .topbar__title h1 { font-size: 14px; }
+  .tab { padding: 6px 10px; font-size: 11px; }
+  .shuffle { padding: 6px 12px; font-size: 11px; }
+  .phone {
+    width: 100%;
+    max-width: 360px;
+    height: 720px;
+  }
+}
